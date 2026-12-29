@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রিয় শশী — জন্মদিনের কাউন্টডাউন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080d1e;
+      --bg-soft: #121c38;
+      --maroon: #4a0e1d;
+      --maroon-deep: #2a0710;
+      --border: rgba(230, 194, 122, 0.32);
+      --cream: #f8f3e8;
+      --muted: #d8cfc0;
+      --gold: #e6c27a;
+      --rose: #e5989b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top, #1b2a54 0%, var(--bg) 60%, #050812 100%);
+      color: var(--cream);
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Countdown-only Teaser Mode */
+    .teaser-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+
+    .teaser-card {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(74, 14, 29, 0.55), rgba(18, 28, 56, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 38px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      background: rgba(8, 13, 30, 0.45);
+    }
+
+    .teaser-card h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .teaser-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-photo {
+      width: 240px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin: 0 auto 24px;
+      display: block;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .time-box {
+      background: rgba(8, 13, 30, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 8px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .time-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .teaser-note {
+      font-size: 0.92rem;
+      color: var(--rose);
+      margin-top: 8px;
+    }
+
+    /* Locked / Unlocked Content */
+    .surprise-content {
+      display: none;
+    }
+
+    .surprise-content.unlocked {
+      display: block;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    section {
+      margin-top: 48px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .story-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .story-card {
+      background: rgba(8, 13, 30, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 18px;
+    }
+
+    .polaroid {
+      background: #fbf7ef;
+      color: #1f2937;
+      padding: 10px 10px 16px;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
+
+    .polaroid img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .polaroid .cap {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .envelopes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .env-btn {
+      background: linear-gradient(145deg, rgba(110, 22, 43, 0.72), rgba(42, 7, 16, 0.92));
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .env-box {
+      margin-top: 18px;
+      background: linear-gradient(160deg, var(--maroon), var(--maroon-deep));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: none;
+      text-align: center;
+    }
+
+    .env-box img {
+      max-width: 260px;
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* Maroon Letter Styling */
+    .letter-section {
+      background: linear-gradient(165deg, #3b0b17 0%, #24060e 100%);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+    }
+
+    .letter-pages {
+      display: grid;
+      gap: 20px;
+    }
+
+    .letter-page {
+      position: relative;
+      background: linear-gradient(145deg, #5a1224 0%, #3a0916 65%, #2b0610 100%);
+      color: #f9efe2;
+      border: 1px solid rgba(230, 194, 122, 0.42);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .letter-page::before {
+      content: "✦";
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .letter-page .pg {
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-align: right;
+      letter-spacing: 0.5px;
+    }
+
+    .letter-page p {
+      margin-bottom: 13px;
+      font-size: 1.05rem;
+      color: #f7eee2;
+    }
+
+    .quote-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      color: #f3d59b;
+      border-left: 3px solid var(--gold);
+      background: rgba(0, 0, 0, 0.18);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+    }
+
+    .cake-area {
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #16090e;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .candle-status {
+      font-size: 1.15rem;
+      margin: 12px 0 16px;
+      color: var(--gold);
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 10px;
+      max-width: 520px;
+      margin: 22px auto 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .wish-form input {
+      flex: 1 1 280px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 13, 30, 0.78);
+      color: var(--cream);
+      font-size: 0.98rem;
+    }
+
+    .wish-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .wish-chip {
+      background: rgba(90, 18, 36, 0.75);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Countdown-Only Teaser (Locked until 2 Jan 2027 00:00 +06:00) -->
+  <div class="teaser-wrap" id="teaserWrap">
+    <div class="teaser-card">
+      <span class="tag">২ জানুয়ারি • জন্মদিনের কাউন্টডাউন</span>
+      <h1>প্রিয় শশী</h1>
+      <p class="teaser-sub">তোমার জন্মদিনের সারপ্রাইজটি খুলতে এখনো বাকি...</p>
+
+      <img src="photos/input_file_1.png" alt="শশী ও মাহিম" class="hero-photo" />
+
+      <div class="countdown" aria-live="polite">
+        <div class="time-box"><strong id="days">00</strong><span>দিন</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>ঘণ্টা</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>মিনিট</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>সেকেন্ড</span></div>
+      </div>
+
+      <p class="teaser-note" id="teaserNote">২ জানুয়ারি রাত ১২টার পর পুরো সারপ্রাইজ পেজটি স্বয়ংক্রিয়ভাবে খুলে যাবে।</p>
+    </div>
+  </div>
+
+  <!-- Full Surprise (Locked until countdown ends) -->
+  <div class="surprise-content" id="surpriseContent">
+    <div class="container">
+      <section>
+        <h2>মাত্র তিন মাসে এতটা আপন</h2>
+        <p class="subtitle">পরিচয়ের দ্বিতীয় দিনেই শুরু হওয়া গল্প আর দূরত্ব পেরোনোর অনুভূতি</p>
+        <div class="story-cards">
+          <div class="story-card">
+            <img src="photos/input_file_4.png" alt="ভিডিও কলের মুহূর্ত" />
+            <h3>দূর থেকেও কাছে</h3>
+            <p>হোস্টেলের প্রাইভেসি না থাকলেও মন থেকে লেখা প্রতিটি লাইন—পদ্মা-যমুনা পাড়ি দিয়ে বগুড়া যাওয়ার ইচ্ছাটা এখনো অমলিন।</p>
+          </div>
+          <div class="story-card">
+            <img src="photos/input_file_7.png" alt="তুমি" />
+            <h3>স্বপ্নের অধ্যায়</h3>
+            <p>মাত্র তিন মাসের পথচলায় তুমি আমার প্রতিদিনের ভাবনার সবচেয়ে সুন্দর অংশ হয়ে উঠেছ।</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>পোলারয়েড মেমোরি ওয়াল</h2>
+        <p class="subtitle">আমাদের জমা হওয়া প্রিয় মুহূর্তগুলো</p>
+        <div class="polaroid-grid" id="polaroidWall"></div>
+      </section>
+
+      <section>
+        <h2>“যখন খুলবে” খাম</h2>
+        <p class="subtitle">যে অনুভূতিটা এখন কাজ করছে, সেই খামে চাপ দাও</p>
+        <div class="envelopes">
+          <button class="env-btn" onclick="openEnvelope('angry')">রাগ বা অভিমান করলে</button>
+          <button class="env-btn" onclick="openEnvelope('sad')">মন খারাপ থাকলে</button>
+          <button class="env-btn" onclick="openEnvelope('secret')">দুষ্টু-মিষ্টি সিক্রেট</button>
+        </div>
+        <div class="env-box" id="envBox"></div>
+      </section>
+
+      <section id="letter" class="letter-section">
+        <h2>জন্মদিনের চিঠি</h2>
+        <p class="subtitle">শশীর জন্য ছয় পৃষ্ঠার পূর্ণ চিঠি</p>
+        <div class="letter-pages">
+          <article class="letter-page">
+            <div class="pg">পৃষ্ঠা ১ / ৬</div>
+            <p>প্রিয় শশী, Happy Birthday, জান! আজকের দিনটা তোমার। আর আমার কাছে আজকের দিনটা একটু বেশিই special। কারণ আজকের দিনেই পৃথিবীতে এসেছিল এমন একজন মানুষ, যে মাত্র তিন মাসের মধ্যে আমার প্রতিদিনের ভাবনার একটা বড় অংশ হয়ে উঠেছে।</p>
+            <p>তোমাকে নিয়ে অনেক কিছু লেখার ইচ্ছা ছিল শশী। ভেবেছিলাম তোমাকে কাগজে লেখা একটি চিঠি দিব, কিন্তু হোস্টেলের রুমে আমার সেই প্রাইভেসিটুকুও নেই যে তোমাকে নিয়ে লিখবো। তবুও লিখছি—যাতে তুমি বারবার পড়তে পারো।</p>
+          </article>
+
+          <article class="letter-page">
+            <div class="pg">পৃষ্ঠা ২ / ৬</div>
+            <p>সবচেয়ে অবাক করা ব্যাপার হলো আমাদের পরিচয়ের দ্বিতীয় দিনেই আমরা সম্পর্কে চলে এসেছিলাম! হ্যাঁ, মাত্র দ্বিতীয় দিন!</p>
+            <div class="quote-en">Everything happened so fast, yet it felt so beautiful.</div>
+            <p>আমাদের শুরুর দিনগুলো সত্যিই অনেক dreamy ছিল। ঘণ্টার পর ঘণ্টা না ঘুমিয়ে টেক্সট করার সেই অনুভূতিগুলো এখনো অনেক special।</p>
+          </article>
+
+          <article class="letter-page">
+            <div class="pg">পৃষ্ঠা ৩ / ৬</div>
+            <p>জান, তোমার হাসির কথা আলাদা করে বলতেই হয়। তোমার খিলখিলিয়ে হাসি দেখে আমি যে শান্তি পাই তা দুনিয়ার আর কোনো কিছু দিয়েই কেনা সম্ভব না।</p>
+            <p>তোমার রাগ, অভিমান আর বিগারও আমার কাছে সমান দামি। আমার সাথে যত ইচ্ছা বিগার দেখাবে কিন্তু কখনো ছেড়ে যাবে না।</p>
+          </article>
+
+          <article class="letter-page">
+            <div class="pg">পৃষ্ঠা ৪ / ৬</div>
+            <p>আমাদের সম্পর্কের বয়স এখন মাত্র তিন মাস। ভুল বোঝাবুঝি বা মন খারাপের মুহূর্ত এলে আমি সত্যিই দুঃখিত।</p>
+            <div class="quote-en">We still have so many pages left to write.</div>
+            <p>নিজের স্বপ্নগুলো পূরণ করো, নিজের যোগ্যতা নিয়ে কখনো সন্দেহ করবে না।</p>
+          </article>
+
+          <article class="letter-page">
+            <div class="pg">পৃষ্ঠা ৫ / ৬</div>
+            <p>শশী, এই দূরত্ব আমাকে ভাবায়—আবার এই দূরত্বই আমার পছন্দের, কারণ তোমাকে এক নজর দেখার জন্য আমি পদ্মা-যমুনা পাড়ি দিয়ে হলেও বগুড়া যেতে পারি।</p>
+            <p>সবসময় শক্ত থাকার অভিনয় করতে হবে না। নিজের অনুভূতিগুলোকে গুরুত্ব দেবে, নিজের যত্ন নেবে।</p>
+          </article>
+
+          <article class="letter-page">
+            <div class="pg">পৃষ্ঠা ৬ / ৬</div>
+            <div class="quote-en">Thank you for coming into my life.</div>
+            <p>Happy Birthday, আমার শশী। Happy Birthday, আমার জান। Happy Birthday, আমার পাখি। তুমি ভালো থেকো, নিজের যত্ন নিও, আর তোমার সেই সুন্দর হাসিটা ধরে রেখো।</p>
+            <p><strong>With lots of love, তোমারই একজন।</strong></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cake-area">
+        <h2>কেকের মোমবাতি ও উইশ জার</h2>
+        <p class="candle-status" id="candleStatus">🕯️ মোমবাতি জ্বলছে — নিভাতে নিচের বাটনে চাপ দাও</p>
+        <button class="btn" onclick="blowCandle()">মোমবাতি নেভাও ✨</button>
+
+        <form class="wish-form" onsubmit="addWish(event)">
+          <input type="text" id="wishInput" placeholder="শশী, তোমার আজকের একটা ইচ্ছে লেখো..." required />
+          <button type="submit" class="btn">জারে রাখো</button>
+        </form>
+        <div class="wish-list" id="wishList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date('2027-01-02T00:00:00+06:00').getTime();
+
+    function unlockSurprise() {
+      document.getElementById('surpriseContent').classList.add('unlocked');
+    }
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.getElementById('teaserNote').textContent = '🎉 সময় হয়ে গেছে! শুভ জন্মদিন, শশী!';
+        unlockSurprise();
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const photos = [
+      ['1000028629.png', 'একসাথে বিকেলের আলো'],
+      ['1000028628.png', 'পাশে থাকার শান্তি'],
+      ['1000028633.png', 'চোখের ইশারা'],
+      ['1000028590.png', 'হলুদ-নীল শাড়িতে'],
+      ['1000028587.png', 'সবুজের মাঝে'],
+      ['1000028588.png', 'বিনির হাসি'],
+      ['1000028592.png', 'রোদের দুপুর'],
+      ['1000027956.png', 'নরম হাসি'],
+      ['1000028606.png', 'দোলনার মুহূর্ত'],
+      ['1000028610.png', 'কাছাকাছি'],
+      ['1000028507.png', 'রাতের আউটিং'],
+      ['1000028505.png', 'রাতের আলোয়'],
+      ['1000025488.png', 'স্টেশনের গল্প'],
+      ['1000023741.png', 'ওড়নায় ঢাকা মুখ'],
+      ['1000032012.png', 'পুরোনো দিনের ফ্রেম'],
+      ['1000025440.png', 'ক্যাফের টেবিলে'],
+      ['1000025506.png', 'মিষ্টি হাসি'],
+      ['1000025503.png', 'লাল শাড়িতে শশী']
+    ];
+
+    const wall = document.getElementById('polaroidWall');
+    photos.forEach(([file, cap]) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid';
+      card.innerHTML = `<img src="photos/${file}" alt="${cap}" loading="lazy" /><div class="cap">${cap}</div>`;
+      wall.appendChild(card);
+    });
+
+    function openEnvelope(type) {
+      const box = document.getElementById('envBox');
+      box.style.display = 'block';
+      if (type === 'angry') {
+        box.innerHTML = '<p>যত ইচ্ছা রাগ করো, বিগার দেখাও—তবু ভুল বোঝাবুঝি জমিয়ে রেখো না। আমি আছি তো।</p>';
+      } else if (type === 'sad') {
+        box.innerHTML = '<p>সবসময় শক্ত থাকার অভিনয় করতে হবে না। নিজের যত্ন নিও, আর মনে রেখো তুমি একা নও।</p>';
+      } else {
+        box.innerHTML = `
+          <p>এই নাও তোমার দুষ্টু-মিষ্টি সিক্রেট ফ্রেম!</p>
+          <img src="photos/input_file_0.png" alt="সিক্রেট ফ্রেম" />
+        `;
+      }
+    }
+
+    function blowCandle() {
+      document.getElementById('candleStatus').textContent = '🎉 মোমবাতি নিভে গেছে! নতুন বছর আর জন্মদিন অনেক সুন্দর হোক, শশী!';
+    }
+
+    function addWish(e) {
+      e.preventDefault();
+      const input = document.getElementById('wishInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const chip = document.createElement('div');
+      chip.className = 'wish-chip';
+      chip.textContent = '✨ ' + text;
+      document.getElementById('wishList').appendChild(chip);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
